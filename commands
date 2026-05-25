@@ -1,0 +1,5 @@
+./hunyuan.sh "cat dancing"                # default 2.7s, waits + syncs
+./hunyuan.sh -t 5 "robot in rain"         # custom length
+./hunyuan.sh --no-wait "long prompt..."   # fire-and-forget, sync later
+./hunyuan.sh                              # sync-only (pull anything pending)
+./hunyuan.sh --status                     # see what's running on server

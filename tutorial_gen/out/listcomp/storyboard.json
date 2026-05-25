@@ -1,0 +1,86 @@
+{
+  "title": "Python List Comprehensions in 60 Seconds",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Python List Comprehensions",
+      "subtitle": "Write cleaner loops in a single line",
+      "narration": "List comprehensions are one of Python's most loved features. They let you build lists in a single, readable line \u2014 no more clunky for-loops just to transform data."
+    },
+    {
+      "type": "bullets",
+      "title": "Why Use List Comprehensions?",
+      "bullets": [
+        "Replace verbose for-loops with concise expressions",
+        "Faster than equivalent append-based loops",
+        "More readable when used appropriately",
+        "Built into Python \u2014 no imports needed"
+      ],
+      "narration": "There are three big reasons to reach for a list comprehension: your code gets shorter, it usually runs faster under the hood, and experienced Pythonistas will immediately understand your intent."
+    },
+    {
+      "type": "math",
+      "title": "The Mental Model",
+      "math": "\\text{result} = [\\, f(x) \\mid x \\in \\text{iterable},\\; g(x) \\,]",
+      "note": "f(x) = transform, g(x) = optional filter condition",
+      "narration": "Think of it like set-builder notation from math. You're saying: give me f of x, for every x in some collection, but only when condition g of x is true."
+    },
+    {
+      "type": "code",
+      "title": "The Basic Syntax",
+      "language": "python",
+      "code": "# Traditional for-loop\nsquares = []\nfor x in range(10):\n    squares.append(x ** 2)\n\n# Equivalent list comprehension\nsquares = [x ** 2 for x in range(10)]\n\nprint(squares)\n# [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]",
+      "narration": "Here's the transformation in action. The four-line loop collapses into one line. Read it left to right: the expression first, then the loop clause. It mirrors how you'd say it in English."
+    },
+    {
+      "type": "code",
+      "title": "Adding a Filter with if",
+      "language": "python",
+      "code": "# Only keep even squares\neven_squares = [x ** 2 for x in range(10) if x % 2 == 0]\n\nprint(even_squares)\n# [0, 4, 16, 36, 64]\n\n# Only words longer than 3 characters\nwords = [\"cat\", \"elephant\", \"ox\", \"giraffe\", \"bee\"]\nlong_words = [w.upper() for w in words if len(w) > 3]\nprint(long_words)\n# ['ELEPHANT', 'GIRAFFE']",
+      "narration": "Tack an if clause onto the end to filter items. The condition acts as a gate \u2014 only elements that pass get transformed and included in the output list."
+    },
+    {
+      "type": "diagram",
+      "title": "How Python Evaluates a Comprehension",
+      "mermaid": "flowchart LR\n    A([iterable]) --> B{condition\\nif present}\n    B -- passes --> C[apply\\nexpression]\n    B -- fails --> D[skip item]\n    C --> E([result list])\n    D --> A",
+      "narration": "Python walks through your iterable one item at a time. If there's a filter, it checks the condition. Items that pass get transformed by your expression and appended to the result."
+    },
+    {
+      "type": "code",
+      "title": "Nested Comprehensions",
+      "language": "python",
+      "code": "# Flatten a 2D matrix\nmatrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nflat = [num for row in matrix for num in row]\nprint(flat)\n# [1, 2, 3, 4, 5, 6, 7, 8, 9]\n\n# Cartesian product of two lists\npairs = [(x, y) for x in [1, 2, 3] for y in ['a', 'b']]\nprint(pairs)\n# [(1,'a'), (1,'b'), (2,'a'), (2,'b'), (3,'a'), (3,'b')]",
+      "narration": "You can nest multiple for clauses to iterate over nested structures or combine two sequences. Read the for clauses left to right \u2014 that's exactly the order Python loops through them."
+    },
+    {
+      "type": "bullets",
+      "title": "When NOT to Use Them",
+      "bullets": [
+        "Logic is complex enough to need multiple lines",
+        "You need side effects, not a new list",
+        "Nesting goes three or more levels deep",
+        "Readability would suffer \u2014 clarity beats cleverness"
+      ],
+      "narration": "List comprehensions aren't always the right tool. If you're squinting to understand what a comprehension does, a regular loop is better. Python code is read far more often than it's written."
+    },
+    {
+      "type": "code",
+      "title": "Bonus: Dict & Set Comprehensions",
+      "language": "python",
+      "code": "# Set comprehension \u2014 unique vowels in a string\nvowels = {ch for ch in 'hello world' if ch in 'aeiou'}\nprint(vowels)  # {'e', 'o'}\n\n# Dict comprehension \u2014 word lengths\nwords = ['apple', 'fig', 'mango']\nlengths = {w: len(w) for w in words}\nprint(lengths)  # {'apple': 5, 'fig': 3, 'mango': 5}",
+      "narration": "The same idea extends to sets and dictionaries. Swap the square brackets for curly braces, and for dicts add a key-colon-value expression. Same mental model, different data structures."
+    },
+    {
+      "type": "bullets",
+      "title": "Quick Reference & Next Steps",
+      "bullets": [
+        "List: [expr for x in iter if cond]",
+        "Dict: {k: v for x in iter if cond}",
+        "Set: {expr for x in iter if cond}",
+        "Practice: rewrite your next for-loop as a comprehension",
+        "Explore generator expressions for memory efficiency"
+      ],
+      "narration": "Here's your cheat sheet. The pattern is identical across all three types \u2014 only the brackets and expression shape change. Try rewriting a loop you wrote this week, then look up generator expressions for the next level."
+    }
+  ]
+}

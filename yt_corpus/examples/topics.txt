@@ -1,0 +1,33 @@
+# One topic per line. Used by yt_corpus.slm.prep_data to bootstrap training data
+# from Claude. Pick topics your corpus actually covers — the SLM learns to map
+# (topic, candidates) → remix script.
+React useState hook
+React useEffect cleanup
+Big-O notation in plain English
+Closures in JavaScript
+The event loop and microtasks
+Recursion vs iteration tradeoffs
+Backpropagation, intuitively
+Gradient descent in 5 minutes
+Why we use cross-entropy loss
+What is a transformer attention head
+Tokenization in LLMs
+LoRA fine-tuning, explained
+Diffusion models in two diagrams
+VAE vs GAN, when to use which
+Promise.all vs Promise.race
+Async iterators in Python
+Python's GIL in practice
+Why TCP has a three-way handshake
+HTTPS, in one minute
+DNS resolution end-to-end
+Docker images vs containers
+Kubernetes pods vs deployments
+What a load balancer actually does
+SQL JOINs, all four kinds
+Database indexes — when they help and hurt
+B-trees vs LSM trees
+CAP theorem with examples
+Eventual consistency in practice
+RAG vs fine-tuning, when to choose which
+Vector databases in one paragraph

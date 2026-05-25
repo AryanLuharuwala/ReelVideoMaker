@@ -1,0 +1,50 @@
+{
+  "title": "Understanding useEffect",
+  "slides": [
+    {
+      "type": "title",
+      "title": "useEffect",
+      "subtitle": "Side effects in React, explained",
+      "narration": "Today we will walk through useEffect, the hook React gives you for running code that touches the world outside your component."
+    },
+    {
+      "type": "bullets",
+      "title": "Three jobs it does",
+      "bullets": [
+        "Run code after the DOM is committed",
+        "Sync your component with an external system",
+        "Clean up before unmount or before the next run"
+      ],
+      "narration": "Three jobs. First, run something after rendering. Second, keep your component in sync with something like a subscription or a timer. Third, tear that something down at the right moment."
+    },
+    {
+      "type": "code",
+      "title": "Minimal example",
+      "language": "javascript",
+      "code": "useEffect(() => {\n  const t = setInterval(() => tick(), 1000);\n  return () => clearInterval(t);\n}, []);",
+      "narration": "Here is the minimal pattern. Inside the effect we set up a timer. We return a function that tears it down. The empty array says: run this exactly once."
+    },
+    {
+      "type": "diagram",
+      "title": "When each piece fires",
+      "mermaid": "sequenceDiagram\n  Component->>React: render\n  React->>DOM: commit\n  DOM->>Effect: run setup\n  Note over Effect: deps change\n  Effect->>Effect: run cleanup\n  Effect->>Effect: run setup",
+      "narration": "The order matters. React renders, the DOM commits, then effect setup runs. If dependencies change later, cleanup runs first, then setup runs again with the fresh values."
+    },
+    {
+      "type": "bullets",
+      "title": "Three common bugs",
+      "bullets": [
+        "Missing a value in the deps array",
+        "Returning a Promise from the effect",
+        "Re-creating the same listener every render"
+      ],
+      "narration": "Three pitfalls. Forgetting a dep makes the effect read stale state. Returning a promise breaks the cleanup contract. And re-creating handlers every render leaks memory."
+    },
+    {
+      "type": "title",
+      "title": "Next: useLayoutEffect",
+      "subtitle": "When the timing of effects actually matters",
+      "narration": "If you found this useful, the next thing to learn is useLayoutEffect, which runs synchronously before paint instead of after. We will cover that next."
+    }
+  ]
+}

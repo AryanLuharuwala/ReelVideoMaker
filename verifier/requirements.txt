@@ -1,0 +1,5 @@
+sentence-transformers>=2.7
+torch>=2.0
+numpy>=1.24
+# Optional: better sentiment than the built-in mini lexicon
+# vaderSentiment>=3.3

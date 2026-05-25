@@ -1,0 +1,103 @@
+{
+  "title": "Python List Comprehensions",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Python List Comprehensions",
+      "subtitle": "Building lists concisely and efficiently",
+      "narration": "In this tutorial we'll explore list comprehensions \u2014 one of Python's most loved features for transforming iterables into lists in a clean, readable way.",
+      "citations": [
+        "text:cded663e#p1"
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "What Is a List Comprehension?",
+      "bullets": [
+        "Syntactic sugar for building a list by transforming an iterable",
+        "General form: [expr for item in iterable if condition]",
+        "The if clause is optional",
+        "Multiple for clauses nest left to right: [(x, y) for x in xs for y in ys]"
+      ],
+      "narration": "A list comprehension is syntactic sugar for building a list by transforming an iterable. The basic form is: expression, for clause, and an optional if clause for filtering. You can also chain multiple for clauses \u2014 they nest left to right, just like nested loops.",
+      "citations": [
+        "text:cded663e#p1"
+      ]
+    },
+    {
+      "type": "code",
+      "title": "Basic Syntax in Action",
+      "language": "python",
+      "code": "# Simple transformation\ndoubled = [x * 2 for x in range(10)]\n\n# With a filter condition\nevens = [x for x in range(10) if x % 2 == 0]\n\n# Nested for clauses (equivalent to a nested loop)\npairs = [(x, y) for x in [1, 2] for y in ['a', 'b']]",
+      "narration": "Here are three common patterns. The first doubles every number in a range. The second adds a filter to keep only even numbers. The third uses two for clauses to produce all combinations of x and y \u2014 exactly what a nested loop would give you.",
+      "citations": [
+        "text:cded663e#p1"
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "When to Use List Comprehensions",
+      "bullets": [
+        "Clearer than map() and filter() \u2014 the output expression is visible up front",
+        "Faster than equivalent for-loop appends",
+        "CPython skips per-iteration LOAD_METHOD and CALL opcodes for .append",
+        "Best for simple, single-expression transformations"
+      ],
+      "narration": "List comprehensions are clearer than map and filter for simple cases because the output expression is right up front \u2014 you see what you're building immediately. They're also faster than appending inside a for loop, because CPython skips the per-iteration overhead of looking up and calling the .append method.",
+      "citations": [
+        "text:cded663e#p1"
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "When NOT to Use List Comprehensions",
+      "bullets": [
+        "Body requires multiple statements \u2192 use a plain loop",
+        "You only iterate once and discard the result \u2192 use a generator expression",
+        "The comprehension would cause side effects \u2192 almost always a bug"
+      ],
+      "narration": "List comprehensions aren't always the right tool. If the body would need multiple statements, a plain loop is clearer. If you only need to iterate once and won't keep the list, a generator expression avoids building the whole list in memory. And comprehensions with side effects are usually a bug \u2014 keep them pure.",
+      "citations": [
+        "text:cded663e#p1"
+      ]
+    },
+    {
+      "type": "code",
+      "title": "Variants: Dict, Set, and Generator",
+      "language": "python",
+      "code": "pairs = [('a', 1), ('b', 2)]\n\n# Dict comprehension\nd = {k: v for k, v in pairs}\n\n# Set comprehension\nunique = {x for x in [1, 2, 2, 3]}\n\n# Generator expression \u2014 lazy, no list built in memory\ntotal = sum(x * 2 for x in range(1_000_000))",
+      "narration": "The same pattern extends to other collection types. Use curly braces with a colon for a dict comprehension, plain curly braces for a set comprehension, and parentheses for a generator expression. The generator is lazy \u2014 it produces values on demand without ever building a list in memory, which matters when working with large data.",
+      "citations": [
+        "text:cded663e#p1"
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Performance: List Comprehension vs. for Loop",
+      "bullets": [
+        "1 million integers: [x*2 for x in range(1_000_000)] \u2248 50 ms on CPython 3.12",
+        "Equivalent loop with .append \u2248 80 ms",
+        "~37% faster for simple bodies",
+        "The gap closes as the body becomes more complex"
+      ],
+      "narration": "The speed advantage is real but bounded. For one million integers, the list comprehension runs in about 50 milliseconds on CPython 3.12, while the equivalent loop with .append takes around 80 milliseconds \u2014 roughly 37% slower. That said, the gap closes as the body grows more complex, so don't choose comprehensions purely for micro-optimization.",
+      "citations": [
+        "text:cded663e#p1"
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Key Takeaways",
+      "bullets": [
+        "Form: [expr for item in iterable if condition]",
+        "Use when the transformation is a single expression \u2014 clearer and faster",
+        "Avoid when: multiple statements needed, side effects present, or list isn't needed",
+        "Variants: dict {k: v for \u2026}, set {x for \u2026}, generator (x for \u2026)"
+      ],
+      "narration": "To wrap up: list comprehensions let you build lists with a single readable expression. They're faster than loop-and-append for simple cases, and more readable than map or filter. Know when to reach for a generator expression instead \u2014 and always keep comprehensions free of side effects.",
+      "citations": [
+        "text:cded663e#p1"
+      ]
+    }
+  ]
+}

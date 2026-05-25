@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>What Is a List Comprehension?</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css">
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+</script>
+<style>
+  html, body { background: #0b0e13; color: #eef1f7; font-family: ui-sans-serif, system-ui, sans-serif; }
+  body { width: 1920px; height: 1080px; margin: 0; padding: 88px 120px; box-sizing: border-box; display: flex; flex-direction: column; }
+  h1 { font-size: 84px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px; }
+  h2 { font-size: 52px; font-weight: 600; margin: 0 0 32px; color: #9ab4ff; }
+  .subtitle { font-size: 36px; color: #97a0b3; margin-top: -12px; margin-bottom: 32px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { font-size: 40px; padding: 16px 0; border-bottom: 1px solid #1f2530; display: flex; gap: 24px; align-items: flex-start; }
+  li::before { content: "▸"; color: #5d7dff; flex-shrink: 0; font-weight: 700; }
+  pre { font-size: 30px; line-height: 1.45; padding: 32px 36px; border-radius: 10px; overflow: auto; max-height: 800px; background: #161922 !important; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .math-display { font-size: 56px; margin: 32px 0; }
+  .mermaid { font-size: 28px; display: flex; justify-content: center; }
+  .footer { margin-top: auto; font-size: 22px; color: #5b6577; display: flex; justify-content: space-between; }
+  .image-wrap { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; }
+  .image-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; }
+</style>
+</head>
+<body>
+
+
+
+  <h2>What Is a List Comprehension?</h2>
+  <ul>
+  
+    <li>Syntactic sugar for building a list by transforming an iterable</li>
+  
+    <li>General form: [expr for item in iterable if condition]</li>
+  
+    <li>The if clause is optional</li>
+  
+    <li>Multiple for clauses nest left to right: [(x, y) for x in xs for y in ys]</li>
+  
+  </ul>
+
+
+
+<div class="footer">
+  <span>Python List Comprehensions</span>
+  <span>2 / 8</span>
+</div>
+</body>
+</html>

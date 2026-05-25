@@ -1,0 +1,12 @@
+[
+  {
+    "chunk_id": "text:cded663e#p1",
+    "source_kind": "text",
+    "source_id": "/home/boom/startup/Server/tutorial_gen/examples/list_comp_notes.md",
+    "title": "list_comp_notes",
+    "text": "# List comprehensions in Python \u2014 concise reference\n\nA list comprehension is syntactic sugar for building a list by transforming\nan iterable. Form: `[expr for item in iterable if condition]`.\n\nThe if clause is optional. Multiple `for` clauses nest, evaluated left to right:\n`[(x, y) for x in xs for y in ys]` is equivalent to a nested loop.\n\n## When to use\n\nList comprehensions are clearer than `map`/`filter` for simple cases because the\noutput expression is visible up front. They're also faster than equivalent\n`for`-loop appends because CPython skips per-iteration `LOAD_METHOD` and `CALL`\nopcodes for the `.append` call.\n\n## When not to use\n\nIf the body would need multiple statements, or you don't actually need the list\n(you're iterating once and discarding), prefer a generator expression\n(parentheses instead of brackets) or a plain loop. Comprehensions with side\neffects are usually a bug.\n\n## Variants\n\n- Dict comprehension: `{k: v for k, v in pairs}`\n- Set comprehension: `{x for x in items}`\n- Generator expression: `(x for x in items)` \u2014 lazy, no list in memory\n\n## Performance\n\nFor 1M integers, `[x*2 for x in range(1_000_000)]` runs in ~50ms on CPython 3.12;\nthe equivalent loop with `.append` is ~80ms. The gap closes for complex bodies.",
+    "metadata": {
+      "path": "/home/boom/startup/Server/tutorial_gen/examples/list_comp_notes.md"
+    }
+  }
+]

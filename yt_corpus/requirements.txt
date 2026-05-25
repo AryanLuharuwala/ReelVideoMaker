@@ -1,0 +1,32 @@
+# Core
+loom-provider-anthropic @ git+file:///home/boom/Desktop/AgenticLearning/loom-provider-anthropic
+# (rtxserver / shareable: change to your git remote URL, or install -e from a checkout)
+
+# yt-dlp fork
+yt-dlp @ git+https://github.com/AryanLuharuwala/yt-dlp.git
+
+# Local transcription (CTranslate2-backed Whisper, no API)
+faster-whisper>=1.0
+
+# Scene split + frame grab
+scenedetect>=0.6
+opencv-python-headless>=4.9
+
+# Compositor
+imageio-ffmpeg>=0.5
+pydantic>=2
+numpy>=1.24
+pillow>=10
+
+# Local TTS (default). Runs on CPU; ~80M params; high quality.
+kokoro>=0.4
+soundfile>=0.12
+
+# Optional: only if you want to use the OpenAI TTS fallback in compose.py
+# openai>=1.55
+
+# Local SLM client (talks to a vLLM/llama.cpp endpoint via OpenAI-compatible API)
+openai>=1.55  # used purely as an HTTP client for the local SLM server
+
+# VLM caption + SLM training (heavy — install on rtxserver only):
+# torch transformers accelerate peft bitsandbytes datasets trl qwen-vl-utils
